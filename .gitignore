@@ -1,0 +1,4 @@
+build/
+vault.json
+events.log
+backup_*.vaultora

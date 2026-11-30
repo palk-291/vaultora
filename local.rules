@@ -1,0 +1,7 @@
+# Vaultora lab rules (Snort 2.9.x syntax). Use only on your own machine/lab.
+alert tcp any any -> any 8080 (msg:"VAULTORA plaintext password in HTTP request"; flow:to_server,established; content:"password"; nocase; sid:1000001; rev:1;)
+alert tcp any any -> any 8080 (msg:"VAULTORA session cookie sent in clear"; flow:to_server,established; content:"vsid="; sid:1000002; rev:1;)
+alert tcp any any -> any 8080 (msg:"VAULTORA possible port scan (SYN burst)"; flags:S; detection_filter:track by_src, count 15, seconds 3; sid:1000003; rev:1;)
+alert tcp any 8080 -> any any (msg:"VAULTORA failed login (wrong password)"; flow:from_server,established; content:"wrong password"; sid:1000004; rev:1;)
+alert tcp any 8080 -> any any (msg:"VAULTORA tamper or lockdown event"; flow:from_server,established; content:"suspicious activity"; sid:1000005; rev:1;)
+alert icmp any any -> any any (msg:"ICMP ping seen"; itype:8; sid:1000006; rev:1;)
